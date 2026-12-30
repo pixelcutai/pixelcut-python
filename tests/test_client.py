@@ -252,6 +252,29 @@ def test_video_failures_and_timeouts_keep_the_job_id(api: FakeApi) -> None:
     assert (error.value.code, error.value.job_id) == ("timeout", "job-2")
 
 
+def test_an_error_while_waiting_for_a_video_keeps_the_job_id(api: FakeApi) -> None:
+    api.reply = lambda request: (
+        (202, {"job_id": "job-1"}) if request.method == "POST" else (503, "")
+    )
+    with pytest.raises(PixelcutError) as error:
+        api.client(max_retries=0).loop_video(IMAGE)
+    assert (error.value.status, error.value.job_id) == (503, "job-1")
+
+
+def test_video_backgrounds_take_the_same_colors_as_photos(api: FakeApi) -> None:
+    api.reply = lambda request: (
+        200,
+        {"job_id": "job-1", "status": "completed", "result_url": "https://x.test/a"},
+    )
+    api.client().remove_video_background("https://example.com/in.mp4", background="f0a")
+    assert api.requests[0].json["background_color"] == "#ff00aa"
+
+
+def test_accounts_billed_by_invoice_have_no_balance(api: FakeApi) -> None:
+    api.reply = lambda request: (200, {"credits_consumed": 12})
+    assert api.client().credits() is None
+
+
 def test_a_bad_color_fails_before_any_request(api: FakeApi) -> None:
     with pytest.raises(PixelcutError, match="hex color"):
         api.client().product_photo(IMAGE, background="white")

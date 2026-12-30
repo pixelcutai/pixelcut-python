@@ -298,7 +298,11 @@ class Pixelcut:
         return self._video(
             "remove-background",
             {},
-            {"video_url": url, "background_color": background, "output_format": format},
+            {
+                "video_url": url,
+                "background_color": enc.video_background_field(background),
+                "output_format": format,
+            },
             timeout,
         )
 
@@ -309,7 +313,11 @@ class Pixelcut:
         deadline = time.monotonic() + timeout
         path = f"/v1/video/{type}/job/{quote(job_id, safe='')}"
         while True:
-            job = self._request("GET", path)
+            try:
+                job = self._request("GET", path)
+            except PixelcutError as error:
+                error.job_id = job_id
+                raise
             status = job.get("status")
             if status == "completed":
                 return _to_result(job)
@@ -322,9 +330,10 @@ class Pixelcut:
                 )
             time.sleep(POLL_INTERVAL)
 
-    def credits(self) -> int:
-        """API credits left in your account."""
-        return int(self._request("GET", "/v1/credits")["credits_remaining"])
+    def credits(self) -> int | None:
+        """API credits left in your account, or None if you are billed by invoice."""
+        remaining = self._request("GET", "/v1/credits").get("credits_remaining")
+        return None if remaining is None else int(remaining)
 
     def _edit(
         self, path: str, images: Mapping[str, ImageInput], fields: Mapping[str, Any]

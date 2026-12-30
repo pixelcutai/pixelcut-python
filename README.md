@@ -131,7 +131,7 @@ Every tool returns a result with:
 - `read()`: download into memory
 - `url`: a temporary link
 
-Check your balance with `pixelcut.credits()`.
+Check your balance with `pixelcut.credits()`. It is `None` if you are billed by invoice.
 
 ## Use with AI agents
 
@@ -158,7 +158,7 @@ except PixelcutError as error:
 
 Rate-limited calls are retried for you. Edits that fail for any other reason are not, because a retry could be charged twice.
 
-If a video takes longer than 15 minutes, the error has a `job_id`. Carry on waiting with `pixelcut.wait_for_video("loop", error.job_id)`.
+If a video takes longer than 15 minutes, the error has a `job_id`. Any other error while waiting has one too. Carry on waiting with `pixelcut.wait_for_video("loop", error.job_id)`.
 
 ## Credits
 
@@ -178,8 +178,12 @@ Each call uses API credits from your Pixelcut account. Eligible new accounts get
 
 ## Limits
 
-- Product photo and background removal take images up to 50 MiB and 10,000 pixels per side. The other image tools take up to 25 MB and 6,000 pixels per side.
-- JPEG, PNG, WebP, HEIC, HEIF and AVIF images are supported.
+| Tool | Image types | Largest image |
+| --- | --- | --- |
+| Product photo, background removal | JPEG, PNG, WebP, HEIC, HEIF, AVIF | 50 MiB, 10,000 pixels per side |
+| Inpaint | JPEG, PNG | 25 MiB, 4,096 pixels per side |
+| Other image tools | JPEG, PNG | 25 MiB, 6,000 pixels per side |
+
 - Result links stop working after 24 hours, so save the files you want to keep.
 
 ## Links

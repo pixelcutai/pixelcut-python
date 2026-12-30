@@ -90,6 +90,12 @@ def background_field(background: str | BackgroundImage) -> dict[str, Any]:
     return {"mode": "Color", "color": parse_color(background)}
 
 
+def video_background_field(background: str | None) -> str | None:
+    if background is None or background.lower() == "transparent":
+        return background and background.lower()
+    return f"#{_parse_hex(background)}"
+
+
 def shadow_field(shadow: str | NaturalShadow | DropShadow) -> dict[str, Any]:
     if shadow == "natural":
         shadow = NaturalShadow()
@@ -114,13 +120,17 @@ def watermark_field(watermark: Watermark) -> dict[str, Any]:
 
 
 def parse_color(value: str) -> dict[str, int]:
+    red, green, blue = bytes.fromhex(_parse_hex(value))
+    return {"r": red, "g": green, "b": blue}
+
+
+def _parse_hex(value: str) -> str:
     digits = value.removeprefix("#")
     if len(digits) == 3:
         digits = "".join(digit * 2 for digit in digits)
     if not re.fullmatch(r"[0-9a-fA-F]{6}", digits):
         raise PixelcutError(f'"{value}" is not a hex color such as "#ffffff"', "invalid_parameter")
-    red, green, blue = bytes.fromhex(digits)
-    return {"r": red, "g": green, "b": blue}
+    return digits
 
 
 def _light_field(light: LightSource) -> dict[str, Any]:
