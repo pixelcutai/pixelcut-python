@@ -1,5 +1,7 @@
 # Pixelcut for Python
 
+[![PyPI version](https://img.shields.io/pypi/v/pixelcut-ai)](https://pypi.org/project/pixelcut-ai/) [![Tests](https://github.com/pixelcutai/pixelcut-python/actions/workflows/test.yml/badge.svg)](https://github.com/pixelcutai/pixelcut-python/actions/workflows/test.yml) [![MIT License](https://img.shields.io/pypi/l/pixelcut-ai)](https://github.com/pixelcutai/pixelcut-python/blob/main/LICENSE)
+
 The official Python library for the [Pixelcut API](https://www.pixelcut.ai/api). Make product photos, remove image and video backgrounds, upscale images, and more, with one call each.
 
 ![A photo of an armchair in a living room, and the same armchair centered on white with a soft shadow](https://github.com/pixelcutai/pixelcut-python/raw/main/assets/product-photo.jpg)
@@ -188,8 +190,9 @@ Each call uses API credits from your Pixelcut account. Eligible new accounts get
 
 ## Links
 
+- [`pixelcut-ai` on PyPI](https://pypi.org/project/pixelcut-ai/)
 - [API documentation](https://www.pixelcut.ai/docs) and [OpenAPI spec](https://www.pixelcut.ai/openapi.json)
-- [Pixelcut for Node.js](https://github.com/pixelcutai/pixelcut-node)
+- [Pixelcut for Node.js](https://github.com/pixelcutai/pixelcut-node), or [`pixelcut` on npm](https://www.npmjs.com/package/pixelcut)
 - [Pixelcut for ComfyUI](https://github.com/pixelcutai/comfyui-pixelcut)
 - [Report a bug](https://github.com/pixelcutai/pixelcut-python/issues), or email [api@pixelcut.ai](mailto:api@pixelcut.ai)
 
