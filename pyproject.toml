@@ -1,0 +1,57 @@
+[project]
+name = "pixelcut-ai"
+version = "0.1.0"
+description = "Official Python library for the Pixelcut API: product photos, background removal, upscaling and more."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Pixelcut", email = "api@pixelcut.ai" }]
+requires-python = ">=3.10"
+dependencies = ["httpx>=0.27,<1"]
+keywords = [
+    "pixelcut",
+    "background removal",
+    "remove background",
+    "product photo",
+    "product photography",
+    "ecommerce",
+    "image upscaler",
+    "image editing",
+    "virtual try-on",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Graphics",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://www.pixelcut.ai/api"
+Documentation = "https://www.pixelcut.ai/docs"
+Repository = "https://github.com/pixelcutai/pixelcut-python"
+Changelog = "https://github.com/pixelcutai/pixelcut-python/blob/main/CHANGELOG.md"
+Issues = "https://github.com/pixelcutai/pixelcut-python/issues"
+
+[dependency-groups]
+dev = ["mypy>=1.13", "pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+extend-select = ["B", "I", "UP"]
+ignore = ["PYI034"]
